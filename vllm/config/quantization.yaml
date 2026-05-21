@@ -1,0 +1,77 @@
+# Quantization methods and their requirements
+# RTX 4000+ supports FP8 (compute capability >= 8.9)
+
+methods:
+  FP8_DYNAMIC:
+    name: "FP8 Dynamic Quantization"
+    description: "Per-channel weight + per-token activation FP8. Data-free, fast."
+    requires_calibration: false
+    requires_dataset: false
+    min_compute_capability: 8.9
+    supported_architectures: ["qwen2", "mistral", "llama", "phi3", "gemma2"]
+    scheme: "FP8_DYNAMIC"
+    algorithm: "QuantizationModifier"
+    memory_reduction: "~50%"
+
+  W8A8_INT8:
+    name: "INT8 Weight & Activation (W8A8)"
+    description: "INT8 per-channel weight + per-token activation with SmoothQuant."
+    requires_calibration: true
+    requires_dataset: true
+    min_compute_capability: 7.0
+    supported_architectures: ["qwen2", "mistral", "llama", "phi3", "gemma2"]
+    scheme: "INT8"
+    algorithm: "QuantizationModifier"
+    calibration_samples: 512
+    memory_reduction: "~50%"
+
+  W4A16_GPTQ:
+    name: "4-bit Weight GPTQ (W4A16)"
+    description: "4-bit weight-only quantization using GPTQ algorithm."
+    requires_calibration: true
+    requires_dataset: true
+    min_compute_capability: 7.0
+    supported_architectures: ["qwen2", "mistral", "llama", "phi3", "gemma2"]
+    scheme: "W4A16"
+    algorithm: "GPTQModifier"
+    calibration_samples: 512
+    memory_reduction: "~75%"
+
+  W4A16_AWQ:
+    name: "4-bit Weight AWQ (W4A16)"
+    description: "4-bit weight-only quantization using AWQ algorithm."
+    requires_calibration: true
+    requires_dataset: true
+    min_compute_capability: 7.0
+    supported_architectures: ["qwen2", "mistral", "llama", "phi3", "gemma2"]
+    scheme: "W4A16"
+    algorithm: "AWQModifier"
+    calibration_samples: 512
+    memory_reduction: "~75%"
+
+# Default calibration settings
+calibration:
+  dataset: "HuggingFaceH4/ultrachat_200k"
+  num_samples: 512
+  max_seq_length: 2048
+
+# Evaluation benchmarks
+benchmarks:
+  general:
+    - task: "mmlu"
+      num_fewshot: 5
+      description: "Massive Multitask Language Understanding"
+    - task: "arc_challenge"
+      num_fewshot: 25
+      description: "AI2 Reasoning Challenge"
+    - task: "hellaswag"
+      num_fewshot: 10
+      description: "HellaSwag commonsense reasoning"
+
+  code:
+    - task: "humaneval"
+      num_fewshot: 0
+      description: "HumanEval code generation"
+    - task: "mbpp"
+      num_fewshot: 3
+      description: "Mostly Basic Python Programming"

@@ -1,0 +1,40 @@
+# Model registry - public models from HuggingFace
+# Organized by size category for RTX 4000+ (16GB+ VRAM)
+
+small:
+  - id: "Qwen/Qwen2.5-1.5B-Instruct"
+    name: "Qwen2.5-1.5B-Instruct"
+    size_gb: 3.0
+    type: "instruct"
+    architecture: "qwen2"
+
+  - id: "Qwen/Qwen2.5-3B-Instruct"
+    name: "Qwen2.5-3B-Instruct"
+    size_gb: 6.0
+    type: "instruct"
+    architecture: "qwen2"
+
+  - id: "microsoft/Phi-3.5-mini-instruct"
+    name: "Phi-3.5-Mini-Instruct"
+    size_gb: 7.6
+    type: "instruct"
+    architecture: "phi3"
+
+medium:
+  - id: "Qwen/Qwen2.5-7B-Instruct"
+    name: "Qwen2.5-7B-Instruct"
+    size_gb: 14.0
+    type: "instruct"
+    architecture: "qwen2"
+
+  - id: "mistralai/Mistral-7B-Instruct-v0.3"
+    name: "Mistral-7B-Instruct-v0.3"
+    size_gb: 14.0
+    type: "instruct"
+    architecture: "mistral"
+
+  - id: "google/gemma-2-9b-it"
+    name: "Gemma-2-9B-IT"
+    size_gb: 18.0
+    type: "instruct"
+    architecture: "gemma2"

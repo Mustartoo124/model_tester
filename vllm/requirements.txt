@@ -1,0 +1,15 @@
+vllm
+llmcompressor
+transformers
+torch
+accelerate
+safetensors
+huggingface_hub
+lm-eval==0.4.6
+pyyaml
+rich
+click
+openai
+psutil
+gputil
+tabulate
