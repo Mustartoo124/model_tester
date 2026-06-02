@@ -169,12 +169,18 @@ def quantize(
 @click.option("--tasks", "-t", multiple=True, help="Benchmark tasks to run")
 @click.option("--limit", "-l", type=int, help="Limit examples per task (quick test)")
 @click.option("--batch-size", default="auto", help="Batch size for evaluation")
+@click.option("--max-model-len", type=int, help="Max context length for vLLM backend")
+@click.option("--gpu-memory-utilization", type=float, help="GPU memory fraction for vLLM backend")
+@click.option("--apply-chat-template", is_flag=True, help="Apply chat template for instruct/chat models")
 @click.option("--list-benchmarks", is_flag=True, help="List available benchmarks")
 def evaluate(
     model_path: str | None,
     tasks: tuple,
     limit: int | None,
     batch_size: str,
+    max_model_len: int | None,
+    gpu_memory_utilization: float | None,
+    apply_chat_template: bool,
     list_benchmarks: bool,
 ):
     """Evaluate a model on standard benchmarks.
@@ -198,6 +204,9 @@ def evaluate(
         tasks=task_list,
         limit=limit,
         batch_size=batch_size,
+        max_model_len=max_model_len,
+        gpu_memory_utilization=gpu_memory_utilization,
+        apply_chat_template=apply_chat_template,
     )
 
 

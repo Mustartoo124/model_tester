@@ -1,0 +1,20 @@
+{
+  "model_path": "./models/Qwen--Qwen2.5-1.5B-Instruct",
+  "tasks": {
+    "mmlu": {
+      "scores": {
+        "error": "2026-06-02:15:39:38 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.\n2026-06-02:15:39:45 INFO     [_cli.run:388] Selected"
+      },
+      "time_seconds": 23.95,
+      "category": "general"
+    }
+  },
+  "total_time_seconds": 23.95,
+  "config": {
+    "limit": 100,
+    "batch_size": "1",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.7,
+    "apply_chat_template": true
+  }
+}

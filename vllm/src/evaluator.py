@@ -49,6 +49,9 @@ def evaluate_model(
     tasks: list[str] | None = None,
     limit: int | None = None,
     batch_size: str = "auto",
+    max_model_len: int | None = None,
+    gpu_memory_utilization: float | None = None,
+    apply_chat_template: bool = False,
 ) -> dict:
     """Evaluate a model using lm-evaluation-harness with vLLM backend.
 
@@ -90,6 +93,9 @@ def evaluate_model(
             num_fewshot=task_info["num_fewshot"],
             limit=limit,
             batch_size=batch_size,
+            max_model_len=max_model_len,
+            gpu_memory_utilization=gpu_memory_utilization,
+            apply_chat_template=apply_chat_template,
         )
         task_time = time.time() - task_start
 
@@ -115,6 +121,9 @@ def evaluate_model(
         "config": {
             "limit": limit,
             "batch_size": batch_size,
+            "max_model_len": max_model_len,
+            "gpu_memory_utilization": gpu_memory_utilization,
+            "apply_chat_template": apply_chat_template,
         },
     }
 
@@ -136,17 +145,35 @@ def _run_lm_eval(
     num_fewshot: int,
     limit: int | None = None,
     batch_size: str = "auto",
+    max_model_len: int | None = None,
+    gpu_memory_utilization: float | None = None,
+    apply_chat_template: bool = False,
 ) -> dict:
     """Run lm_eval for a single task using vLLM backend."""
+    model_args = [
+        f"pretrained={model_path}",
+        "trust_remote_code=True",
+        "add_bos_token=True",
+    ]
+
+    if max_model_len:
+        model_args.append(f"max_model_len={max_model_len}")
+
+    if gpu_memory_utilization is not None:
+        model_args.append(f"gpu_memory_utilization={gpu_memory_utilization}")
+
     cmd = [
         "lm_eval",
         "--model", "vllm",
-        "--model_args", f"pretrained={model_path},trust_remote_code=True,add_bos_token=True",
+        "--model_args", ",".join(model_args),
         "--tasks", task,
         "--num_fewshot", str(num_fewshot),
         "--batch_size", batch_size,
         "--output_path", str(RESULTS_DIR / "lm_eval_tmp"),
     ]
+
+    if apply_chat_template:
+        cmd.append("--apply_chat_template")
 
     if limit:
         cmd.extend(["--limit", str(limit)])

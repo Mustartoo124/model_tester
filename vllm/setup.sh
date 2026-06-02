@@ -16,7 +16,10 @@ fi
 
 echo ""
 echo "GPU Information:"
-nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
+if ! nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader; then
+    echo "[ERROR] nvidia-smi failed. If you recently updated drivers, reboot and try again."
+    exit 1
+fi
 echo ""
 
 # Check Python version
@@ -54,6 +57,25 @@ fi
 echo ""
 echo "Installing dependencies..."
 uv pip install -r requirements.txt --torch-backend=auto 2>/dev/null || pip install -r requirements.txt
+
+echo ""
+echo "Checking CUDA availability in torch..."
+python - <<'PY'
+import torch
+
+if not torch.cuda.is_available():
+    print("[WARN] torch.cuda.is_available() is False.")
+    print("       Fix: verify NVIDIA drivers, then reboot.")
+else:
+    print(f"CUDA OK: {torch.cuda.get_device_name(0)}")
+PY
+
+if ! command -v nvcc &> /dev/null; then
+    echo ""
+    echo "[WARN] nvcc not found. FlashInfer sampler may fail."
+    echo "       Use: VLLM_USE_FLASHINFER_SAMPLER=0 python cli.py infer ..."
+    echo "       Or install CUDA toolkit (e.g., cuda-toolkit-12-4)."
+fi
 
 # Create necessary directories
 mkdir -p models results

@@ -1,0 +1,49 @@
+{
+  "model_path": "./models/Qwen--Qwen2.5-1.5B-Instruct",
+  "gpu": {
+    "available": true,
+    "name": "NVIDIA GeForce RTX 3060",
+    "total_memory_gb": 11.63,
+    "compute_capability": "8.6",
+    "compute_capability_numeric": 8.6
+  },
+  "config": {
+    "num_prompts": 5,
+    "max_tokens": 256,
+    "temperature": 0.7
+  },
+  "metrics": {
+    "load_time_seconds": 40.775,
+    "total_inference_time_seconds": 2.892,
+    "avg_latency_per_prompt_seconds": 0.578,
+    "total_output_tokens": 1050,
+    "tokens_per_second": 363.12
+  },
+  "outputs": [
+    {
+      "prompt": "Explain quantum computing in simple terms.",
+      "response": " Quantum computing is a type of computing that uses quantum-mechanical phenomena, such as superposition and entanglement, to perform operations on data. Unlike classical computers, which use bits as the smallest unit of data, quantum computers use quantum bits, or qubits, which can represent multiple states at the same time. This allows quantum computers to perform certain calculations much faster than classical computers, and has the potential to revolutionize fields such as cryptography, machine learning, and pharmaceuticals. Quantum computing is still in the early stages of development, but it has the potential to become an important tool in the future.",
+      "tokens_generated": 123
+    },
+    {
+      "prompt": "Write a Python function that finds the nth Fibonacci number using dynamic programming.",
+      "response": " ```python\ndef fibonacci(n):\n    \"\"\"\n    This function calculates the nth Fibonacci number using dynamic programming.\n    \n    Parameters:\n    n (int): The position in the Fibonacci sequence.\n    \n    Returns:\n    int: The nth Fibonacci number.\n    \"\"\"\n    # Initialize the first two Fibonacci numbers\n    a, b = 0, 1\n    \n    # If n is 0, return 0\n    if n == 0:\n        return 0\n    # If n is 1, return 1\n    if n == 1:\n        return 1\n    \n    # Calculate the nth Fibonacci number using dynamic programming\n    for _ in range(2, n+1):\n        a, b = b, a + b\n    \n    return b\n```",
+      "tokens_generated": 159
+    },
+    {
+      "prompt": "What are the main differences between TCP and UDP?",
+      "response": " TCP is transport layer protocol that provides a reliable connection-oriented service. It guarantees the delivery of a message by using sequence numbers and acknowledgments. TCP also provides flow control and error recovery mechanisms. UDP is a connectionless protocol that provides a datagram-based service. It does not guarantee delivery of a message and does not provide flow control or error recovery mechanisms. UDP is faster and uses less bandwidth than TCP, making it suitable for applications that require low latency, such as streaming video or online gaming. TCP is best suited for applications that require high reliability and require end-to-end delivery, such as real-time communication and file transfer. Both protocols are used in many applications, including web browsing, email, and VoIP. TCP is more complex and has more overhead than UDP, but it provides more reliable and reliable services. UDP is faster and uses less bandwidth, but it may result in lost or corrupted messages in some cases. UDP is often used for applications that require low latency and do not require high reliability, such as online gaming and video streaming. Both protocols are widely used in many applications, including web browsing, email, and VoIP. TCP is more reliable and provides end-to-end delivery, while UDP is faster and uses less bandwidth, but it may result in lost or corrupted",
+      "tokens_generated": 256
+    },
+    {
+      "prompt": "Summarize the key principles of object-oriented programming.",
+      "response": " Object-oriented programming is a programming paradigm that uses objects to represent real-world concepts. The key principles of object-oriented programming are:\n\n1. Encapsulation: This principle involves bundling the data and methods that operate on that data into a single unit, called an object. Encapsulation helps to hide the internal details of an object from the outside world and ensures that the object's state is managed internally.\n\n2. Inheritance: Inheritance is the process of creating a new class (subclass) that is derived from an existing class (superclass). The subclass inherits all the properties and methods of the superclass and can also add new properties and methods. This allows for code reuse and hierarchical relationships between classes.\n\n3. Polymorphism: Polymorphism allows objects to be treated as instances of their superclass or base class. A single method can be implemented differently in different subclasses, and a single object can take on the behavior of multiple classes. This makes the code more flexible and reusable.\n\n4. Abstraction: Abstraction involves hiding unnecessary details and focusing only on the essential features of an object. It allows developers to create more readable and manageable code by abstracting away complex operations and focusing on the essential functionality.\n\n5. Modularity: Object-oriented programming promotes modularity by breaking down complex systems",
+      "tokens_generated": 256
+    },
+    {
+      "prompt": "Write a haiku about artificial intelligence.",
+      "response": " A digital mind,\nprogramming logic and algorithms,\nlearning and evolving. \n\nArtificial intelligence,\ncomputers thinking and feeling,\nintelligence beyond itself. \n\nInflated with knowledge,\nprogramming logic and calculations,\ninfinite possibilities. \n\nA digital mind,\nprogramming logic and algorithms,\nlearning and evolving. \n\nCreated by man,\nartificial intelligence,\na new way of thinking. \n\nA mind that can learn,\nprogramming logic and algorithms,\nintelligence beyond itself. \n\nA digital mind,\nalgorithmically thinking,\nlearning and evolving. \n\nA mind that can learn,\nprogramming logic and algorithms,\nintelligence beyond itself. \n\nArtificial intelligence,\nprogramming logic and algorithms,\nlearning and evolving. \n\nA digital mind,\nprogramming logic and algorithms,\nintelligence beyond itself. \n\nA mind that can learn,\nprogramming logic and algorithms,\ninfinite possibilities. \n\nA mind that can learn,\nprogramming logic and algorithms,\nintelligence beyond itself. \n\nArtificial intelligence,\nprogramming logic and algorithms,\nlearning and evolving. \n\nA mind that can learn,\nprogramming logic and algorithms,\na new way of thinking. \n\nA digital mind,\nprogramming logic and algorithms,\nlearning and evolving. \n\nA mind that can learn,\nprogramming logic and algorithms,\nintelligence beyond itself. \n\nArtificial intelligence,\nprogramming logic and algorithms,\na new way of thinking.",
+      "tokens_generated": 256
+    }
+  ]
+}

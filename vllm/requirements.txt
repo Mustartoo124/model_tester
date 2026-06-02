@@ -1,11 +1,11 @@
-vllm
+vllm==0.22.0
 llmcompressor
 transformers
 torch
 accelerate
 safetensors
 huggingface_hub
-lm-eval==0.4.6
+lm-eval==0.4.12
 pyyaml
 rich
 click

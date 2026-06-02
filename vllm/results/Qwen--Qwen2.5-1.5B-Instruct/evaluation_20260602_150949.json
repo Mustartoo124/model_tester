@@ -1,0 +1,17 @@
+{
+  "model_path": "./models/Qwen--Qwen2.5-1.5B-Instruct",
+  "tasks": {
+    "mmlu": {
+      "scores": {
+        "error": "2026-06-02:15:04:23 INFO     [_cli.run:388] Selected Tasks: ['mmlu']\n2026-06-02:15:04:23 WARNING  [evaluator:184] pretrained=./models/Qwen--Qwen2.5-1.5B-Instruct appears to be an instruct or chat vari"
+      },
+      "time_seconds": 334.26,
+      "category": "general"
+    }
+  },
+  "total_time_seconds": 334.26,
+  "config": {
+    "limit": null,
+    "batch_size": "auto"
+  }
+}
